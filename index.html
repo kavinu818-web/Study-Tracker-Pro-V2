@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Study Hub</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="favicon.svg" />
+<!-- Charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="user-card">
+<img id="userPhoto" class="avatar" alt="avatar" src="https://i.pravatar.cc/80?img=12">
+<div class="user-meta">
+<div id="userName" class="name">Alex Johnson</div>
+<div id="userEmail" class="email">alex@example.com</div>
+</div>
+</div>
+
+<nav class="nav">
+<button class="nav-item active" data-route="dashboard">
+<span class="icon">📊</span><span>Dashboard</span>
+</button>
+<button class="nav-item" data-route="timer">
+<span class="icon">⏱️</span><span>Study Timer</span>
+</button>
+<button class="nav-item" data-route="subjects">
+<span class="icon">📚</span><span>Subjects</span>
+</button>
+<button class="nav-item" data-route="grades">
+<span class="icon">🎓</span><span>Grades</span>
+</button>
+<button class="nav-item" data-route="analytics">
+<span class="icon">📈</span><span>Analytics</span>
+</button>
+<button class="nav-item" data-route="calendar">
+<span class="icon">📅</span><span>Calendar</span>
+</button>
+<button class="nav-item" data-route="leaderboard">
+<span class="icon">🏆</span><span>Leaderboard</span>
+</button>
+<button class="nav-item" data-route="friends">
+<span class="icon">👥</span><span>Friends</span>
+</button>
+</nav>
+
+<div class="sidebar-footer">
+<label class="theme-toggle">
+<input id="themeToggle" type="checkbox" />
+<span>Dark Mode</span>
+</label>
+<div class="auth-row">
+<button id="signInBtn" class="btn">Sign in with Google</button>
+<button id="signOutBtn" class="btn btn-ghost">Sign out</button>
+</div>
+</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+<!-- DASHBOARD -->
+<section id="view-dashboard" class="view active">
+<div class="cards">
+<div class="card stat">
+<div class="stat-title">Average Grade</div>
+<div class="stat-value green" id="avgGrade">87.5%</div>
+<div class="stat-sub" id="avgChange">this month +3.2%</div>
+</div>
+<div class="card stat">
+<div class="stat-title">Study Streak</div>
+<div class="stat-value orange" id="streakDays">15 days</div>
+<div class="stat-sub" id="streakBest">Personal best: 23</div>
+</div>
+<div class="card stat">
+<div class="stat-title">Total Tests</div>
+<div class="stat-value" id="totalTests">0</div>
+<div class="stat-sub">across all subjects</div>
+</div>
+</div>
+<div class="grid-2">
+<div class="card">
+<div class="card-title">Recent Tests</div>
+<ul id="recentTests" class="list"></ul>
+</div>
+<div class="card">
+<div class="card-title">Grades Over Time</div>
+<canvas id="dashboardLine"></canvas>
+</div>
+</div>
+</section>
+
+<!-- TIMER (placeholder) -->
+<section id="view-timer" class="view">
+<div class="card">
+<div class="card-title">Study Timer</div>
+<div class="timer">
+<div id="timerDisplay">00:00:00</div>
+<div class="row gap">
+<button id="timerStart" class="btn">Start</button>
+<button id="timerStop" class="btn btn-ghost">Stop</button>
+<button id="timerReset" class="btn btn-ghost">Reset</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="view-subjects" class="view">
+<div class="card">
+<div class="card-title row between">
+<span>Subjects</span>
+<div class="row gap">
+<input id="newSubjectName" class="input" placeholder="Add a subject..." />
+<button id="addSubjectBtn" class="btn">Add</button>
+</div>
+</div>
+<ul id="subjectList" class="list"></ul>
+</div>
+</section>
+
+<!-- GRADES -->
+<section id="view-grades" class="view">
+<div class="grid-2">
+<div class="card">
+<div class="card-title">Select Subject</div>
+<select id="gradesSubjectSelect" class="input"></select>
+<div class="row gap mt">
+<input id="testName" class="input" placeholder="Test name (e.g., Term 1 Test)" />
+<select id="testType" class="input">
+<option>MCQ</option>
+<option>SAQ</option>
+<option>Overall</option>
+</select>
+<input id="testScore" class="input" type="number" min="0" max="100" placeholder="Score %" />
+<button id="addTestBtn" class="btn">Add Test</button>
+</div>
+<ul id="testList" class="list mt"></ul>
+</div>
+
+<div class="card">
+<div class="card-title">Subject Summary</div>
+<div class="row wrap gap">
+<div class="pill"><strong>Avg:</strong> <span id="subjectAvg">—</span></div>
+<div class="pill"><strong>Tests:</strong> <span id="subjectCount">—</span></div>
+</div>
+<div class="mt">
+<canvas id="subjectLine"></canvas>
+</div>
+<div class="mt">
+<canvas id="typePie"></canvas>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ANALYTICS (separate main section) -->
+<section id="view-analytics" class="view">
+<div class="grid-2">
+<div class="card">
+<div class="card-title">Choose Subject for Analytics</div>
+<select id="analyticsSubjectSelect" class="input"></select>
+<div class="mt">
+<canvas id="analyticsLine"></canvas>
+</div>
+</div>
+<div class="card">
+<div class="card-title">Distribution by Test Type</div>
+<canvas id="analyticsPie"></canvas>
+</div>
+</div>
+</section>
+
+<!-- CALENDAR (placeholder) -->
+<section id="view-calendar" class="view">
+<div class="card">
+<div class="card-title">Calendar</div>
+<div class="muted">Coming soon.</div>
+</div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="view-leaderboard" class="view">
+<div class="card">
+<div class="card-title">Global Leaderboard (Overall Average)</div>
+<ol id="leaderboardList" class="list ordered"></ol>
+</div>
+</section>
+
+<!-- FRIENDS (placeholder) -->
+<section id="view-friends" class="view">
+<div class="card">
+<div class="card-title">Friends</div>
+<div class="muted">Coming soon.</div>
+</div>
+</section>
+</main>
+</div>
+
+<!-- Modules -->
+<script type="module" src="firebase-template.js"></script>
+<script type="module" src="app-cloud.js"></script>
+</body>
+</html>
